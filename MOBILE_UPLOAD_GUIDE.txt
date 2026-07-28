@@ -1,0 +1,17 @@
+휴대폰 전용 업로드 안내
+
+중요: GitHub의 Upload files 화면에서 파일을 직접 여러 개 선택하지 마세요.
+휴대폰 파일 선택기는 폴더 구조를 잃어버릴 수 있습니다.
+
+권장 순서:
+1. GitHub 저장소에서 Code > Codespaces > Create codespace on main
+2. Codespaces가 열리면 탐색기에서 ZIP 파일을 업로드
+3. 터미널에서 다음 명령 실행
+   unzip HeatAlertAndroid_GitHub_APK_v3.zip -d temp
+   cp -r temp/HeatAlertAndroid_GitHub_APK_v3/. .
+   rm -rf temp HeatAlertAndroid_GitHub_APK_v3.zip
+   git add .
+   git commit -m "Add Android app and APK build workflow"
+   git push
+4. GitHub 저장소의 Actions 탭에서 APK 만들기 실행 확인
+5. 빌드 완료 후 Artifacts의 현장체감온도알림-APK 다운로드
